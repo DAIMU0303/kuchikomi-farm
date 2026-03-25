@@ -1,0 +1,23 @@
+# ローカル開発用環境変数設定例
+# このファイルをコピーして .env ファイルを作成し、実際の値を設定してください
+
+# Supabase設定
+SUPABASE_URL=https://your-project-id.supabase.co
+SUPABASE_ANON_KEY=your-anon-key-here
+SUPABASE_SERVICE_KEY=your-service-key-here
+
+# JWT設定
+JWT_SECRET_KEY=your-jwt-secret-key-here
+
+# Flask設定
+FLASK_SECRET_KEY=your-flask-secret-key-here
+FLASK_ENV=development
+
+# 暗号化設定
+SURVEY_ENCRYPTION_KEY=your-32-char-encryption-key-here
+
+# CORS設定(フロントトップ)
+CORS_ORIGINS=http://localhost:3000,http://127.0.0.1:3000
+
+# 認証リダイレクトURL設定(フロントトップ)
+AUTH_REDIRECT_URL=http://localhost:3000 

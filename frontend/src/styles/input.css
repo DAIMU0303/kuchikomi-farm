@@ -1,0 +1,290 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 星評価の色設定 */
+:root {
+    --star-color: #fcc600;
+    --star-color-hover: #ebb207;
+}
+
+.star-filled {
+    color: var(--star-color);
+}
+
+.star-empty {
+    color: #d1d5db; /* text-gray-300 */
+}
+
+.star-hover {
+    color: var(--star-color-hover);
+}
+
+/* クチコミファーム用カスタムスタイル */
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        height: 100%;
+    }
+    
+    body {
+        font-family: 'Noto Sans JP', sans-serif;
+        min-height: 100vh;
+        height: 100%;
+    }
+    
+    #root {
+        min-height: 100vh;
+        height: 100%;
+    }
+}
+
+@layer components {
+    /* カスタムボタンスタイル */
+    .btn-primary {
+        @apply bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg font-medium transition-all duration-200 shadow-sm hover:shadow-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2;
+    }
+    
+    .btn-secondary {
+        @apply bg-white border border-green-600 text-green-600 hover:bg-green-50 px-6 py-3 rounded-lg font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2;
+    }
+    
+    .btn-danger {
+        @apply bg-red-500 hover:bg-red-600 text-white px-6 py-3 rounded-lg font-medium transition-all duration-200 shadow-sm hover:shadow-md focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2;
+    }
+    
+    /* カスタム入力フィールドスタイル */
+    .input-field {
+        @apply w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-all duration-200;
+    }
+    
+    /* カスタムカードスタイル */
+    .card {
+        @apply bg-white rounded-xl shadow-lg border border-green-100 p-8;
+    }
+    
+    .card-hover {
+        @apply bg-white rounded-xl shadow-lg border border-green-100 p-8 hover:shadow-xl transition-all duration-300 hover:border-green-200;
+    }
+    
+
+    
+    /* アニメーション */
+    .fade-in {
+        animation: fadeIn 0.5s ease-in-out;
+    }
+    
+    .slide-up {
+        animation: slideUp 0.5s ease-out;
+    }
+    
+    .bounce-in {
+        animation: bounceIn 0.6s ease-out;
+    }
+
+    /* エラー入力フィールド */
+    .error-input {
+        @apply border-red-500 focus:ring-red-500 focus:border-red-500;
+    }
+    
+    /* 星評価のホバー効果 */
+    .star-rating label:hover svg {
+        @apply star-hover;
+    }
+    
+    /* フォーム要素のフォーカス */
+    .form-input:focus {
+        @apply ring-2 ring-green-500 border-transparent;
+    }
+    
+    /* ボタンの無効状態 */
+    .btn-disabled {
+        @apply bg-gray-400 cursor-not-allowed;
+    }
+    
+    /* 成功メッセージ */
+    .success-message {
+        @apply bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded;
+    }
+    
+    /* エラーメッセージ */
+    .error-message {
+        @apply bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded;
+    }
+}
+
+@layer utilities {
+    /* カスタムユーティリティ */
+    .text-shadow {
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    
+    .shadow-farm {
+        box-shadow: 0 10px 25px -5px rgba(34, 197, 94, 0.1), 0 10px 10px -5px rgba(34, 197, 94, 0.04);
+    }
+    
+    /* ページコンテナ（共通） */
+    .page-container {
+        min-height: calc(100vh - 128px);
+        padding: 2rem;
+    }
+}
+
+/* アニメーション定義 */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes bounceIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+    70% {
+        transform: scale(0.9);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ホバーエフェクト */
+.hover-lift {
+    transition: transform 0.2s ease-in-out;
+}
+
+.hover-lift:hover {
+    transform: translateY(-2px);
+}
+
+/* ローディングスピナー */
+.spinner {
+    @apply animate-spin rounded-full h-6 w-6 border-b-2 border-green-600;
+}
+
+/* カスタムスクロールバー */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* ページコンテナ */
+.page-container {
+    @apply max-w-4xl mx-auto px-4 py-8;
+}
+
+/* カードスタイル */
+.card {
+    @apply bg-white rounded-xl shadow-lg border border-green-100 p-6;
+}
+
+/* フォームセクション */
+.form-section {
+    @apply border-t pt-6;
+}
+
+/* ラベルスタイル */
+.form-label {
+    @apply block text-sm font-medium text-gray-700 mb-2;
+}
+
+/* 入力フィールド */
+.form-input {
+    @apply w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent;
+}
+
+/* 無効状態の入力フィールド */
+.form-input:disabled {
+    @apply bg-gray-100 text-gray-500;
+}
+
+/* セレクトボックス */
+.form-select {
+    @apply w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent;
+}
+
+/* ラジオボタン */
+.form-radio {
+    @apply w-4 h-4 text-green-600 border-gray-300 focus:ring-green-500;
+}
+
+/* チェックボックス */
+.form-checkbox {
+    @apply w-4 h-4 text-green-600 border-gray-300 rounded focus:ring-green-500;
+}
+
+/* ボタン */
+.btn {
+    @apply px-6 py-3 rounded-lg font-medium transition-colors duration-200 shadow-sm;
+}
+
+.btn-primary {
+    @apply bg-green-600 hover:bg-green-700 text-white;
+}
+
+.btn-secondary {
+    @apply bg-gray-600 hover:bg-gray-700 text-white;
+}
+
+.btn-disabled {
+    @apply bg-gray-400 cursor-not-allowed;
+}
+
+/* アイコン */
+.icon {
+    @apply w-5 h-5;
+}
+
+/* アラート */
+.alert {
+    @apply p-4 rounded-md mb-4;
+}
+
+.alert-success {
+    @apply bg-green-100 border border-green-400 text-green-700;
+}
+
+.alert-error {
+    @apply bg-red-100 border border-red-400 text-red-700;
+}
+
+.alert-warning {
+    @apply bg-yellow-100 border border-yellow-400 text-yellow-700;
+}
+
+.alert-info {
+    @apply bg-blue-100 border border-blue-400 text-blue-700;
+}
